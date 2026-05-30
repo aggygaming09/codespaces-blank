@@ -21,6 +21,6 @@ data={
      "assign": "bhaikabhirthday@700",
     "title":"",
     "discription":"",
-    "status":"onbording"
+    "status":"deploying"
      }
 result = Collection.insert_one(data)

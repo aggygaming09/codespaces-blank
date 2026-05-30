@@ -5,23 +5,23 @@
 </head>
 <body>
 
-<form>
+<form id="dataForm">
 
     <!-- Text Input -->
     <label>Full Name:</label>
-    <input type="text" name="fullname" title="Enter your full name">
+    <input type="text" name="fullname" title="Enter your full name" required>
 
     <br><br>
 
     <!-- Email Input -->
     <label>Email:</label>
-    <input type="email" name="email" title="Enter your email address">
+    <input type="email" name="email" title="Enter your email address" required>
 
     <br><br>
 
     <!-- Password Input -->
     <label>Password:</label>
-    <input type="password" name="password" title="Enter password">
+    <input type="password" name="password" title="Enter password" required>
 
     <br><br>
 
@@ -43,6 +43,46 @@
     <input type="submit" value="Submit">
 
 </form>
+
+<div id="result" style="margin-top:20px; font-family: sans-serif;"></div>
+
+<script>
+const form = document.getElementById('dataForm');
+const result = document.getElementById('result');
+
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+
+    try {
+        const response = await fetch('/api/submit', {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            result.textContent = 'Error: ' + (data.message || response.statusText);
+            result.style.color = 'red';
+            return;
+        }
+
+        result.innerHTML = `
+            <strong>Submission successful</strong><br>
+            Full Name: ${data.fullName}<br>
+            Email: ${data.email}<br>
+            File: ${data.fileName || 'No file uploaded'}<br>
+            Accepted terms: ${data.accepted ? 'Yes' : 'No'}
+        `;
+        result.style.color = 'green';
+    } catch (error) {
+        result.textContent = 'Network error: ' + error.message;
+        result.style.color = 'red';
+    }
+});
+</script>
 
 </body>
 </html>
