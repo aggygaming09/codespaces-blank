@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Styled Form</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            padding:40px;
+        }
+
+        form{
+            background:white;
+            padding:20px;
+            width:350px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        label{
+            font-weight:bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="file"]{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        input[type="checkbox"]{
+            margin-right:8px;
+        }
+
+        input[type="submit"]{
+            background:#007bff;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        input[type="submit"]:hover{
+            background:#0056b3;
+        }
+
+        h3{
+            color:#333;
+        }
+    </style>
+
+</head>
+<body>
+
+<form>
+
+    <h3>Registration Form</h3>
+
+    <!-- Text Input -->
+    <label>Full Name:</label>
+    <input type="text" name="fullname" title="Enter your full name">
+
+    <!-- Email Input -->
+    <label>Email:</label>
+    <input type="email" name="email" title="Enter your email address">
+
+    <!-- Password Input -->
+    <label>Password:</label>
+    <input type="password" name="password" title="Enter password">
+
+    <!-- File Input -->
+    <label>Upload File:</label>
+    <input type="file" name="document" title="Choose a file">
+
+    <!-- Checkbox -->
+    <label>
+        <input type="checkbox" name="accept" title="Accept terms">
+        Accept Terms
+    </label>
+
+    <br><br>
+
+    <!-- Submit -->
+    <input type="submit" value="Submit">
+
+</form>
+
+</body>
+</html>
